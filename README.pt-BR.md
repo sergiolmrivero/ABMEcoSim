@@ -170,14 +170,14 @@ As versões são publicadas no PyPI pelo GitHub Actions ([`.github/workflows/pub
 1. Aumente o `__version__` em `src/ABMEcoSim/__init__.py` (o único lugar onde a versão é definida; o `pyproject.toml` a lê de lá).
 2. Faça commit e push na `main`.
 3. Rode `utils/release.sh`: ele verifica o repositório e envia a tag `vX.Y.Z`.
-4. O workflow roda os testes, confere se a tag corresponde ao `__version__`, gera o sdist e o wheel e os envia ao PyPI.
+4. O workflow roda os testes, confere se a tag corresponde ao `__version__`, gera o sdist e o wheel e os envia diretamente ao PyPI.
 
-Rodar o workflow manualmente (Actions → Publish → Run workflow) publica no TestPyPI.
+É possível iniciar a mesma publicação no PyPI manualmente em **Actions → Publish → Run workflow**.
 
 Configuração única:
 
-- No PyPI, projeto ABMEcoSim → *Manage* → *Publishing* → adicione um trusted publisher do GitHub: owner `sergiolmrivero`, repositório `ABMEcoSim`, workflow `publish.yml`, environment `pypi`. Faça o mesmo no TestPyPI com o environment `testpypi`.
-- No GitHub, *Settings* → *Environments*: crie `pypi` e `testpypi` (opcionalmente exigindo revisores para `pypi`).
+- Se o projeto ainda não existir no PyPI, adicione um pending trusted publisher nas configurações de publicação da conta. Use owner `sergiolmrivero`, repositório `ABMEcoSim`, workflow `publish.yml` e environment `pypi`; em um projeto existente, configure em *Manage → Publishing*.
+- No GitHub, *Settings* → *Environments*: crie `pypi` (opcionalmente exigindo revisores).
 
 `utils/upload_new_version.sh` continua disponível como alternativa manual, que publica com um token de API.
 
